@@ -37,6 +37,7 @@ class PengajuanBarangInputTest extends TestCase
 
         Schema::create('pengajuan_barang', function (Blueprint $table): void {
             $table->id();
+            $table->string('kode_pengajuan', 32)->nullable()->unique();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('kategori_barang_id')->nullable();
             $table->string('nama_barang');
@@ -83,12 +84,35 @@ class PengajuanBarangInputTest extends TestCase
 
         $this->assertDatabaseHas('pengajuan_barang', [
             'id' => $pengajuan->id,
+            'kode_pengajuan' => $pengajuan->kode_pengajuan,
             'kategori_barang_id' => $kategori->id,
             'nama_barang' => 'Laptop untuk laboratorium',
             'contoh_barang_url' => 'https://market.example.test/laptop',
             'contoh_barang_path' => null,
         ]);
         $this->assertSame($kategori->id, $pengajuan->kategoriBarang->id);
+    }
+
+    public function test_kode_pengajuan_disimpan_dan_tetap_sama_setelah_perubahan_data(): void
+    {
+        Event::fake([HelpdeskActivityCreated::class]);
+
+        $pengajuan = PengajuanBarang::create([
+            'user_id' => $this->buatUser(),
+            'kategori_barang_id' => $this->buatKategori()->id,
+            'nama_barang' => 'Laptop untuk laboratorium',
+            'jumlah' => 2,
+            'alasan' => 'Perangkat lama tidak memadai.',
+        ]);
+        $kode = $pengajuan->kode_pengajuan;
+
+        $pengajuan->update(['nama_barang' => 'Laptop untuk ruang dosen']);
+
+        $this->assertSame($kode, $pengajuan->refresh()->kode_pengajuan);
+        $this->assertDatabaseHas('pengajuan_barang', [
+            'id' => $pengajuan->id,
+            'kode_pengajuan' => $kode,
+        ]);
     }
 
     public function test_pengajuan_menolak_tautan_dengan_skema_non_http(): void

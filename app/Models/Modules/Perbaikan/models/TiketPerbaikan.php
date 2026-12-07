@@ -4,6 +4,7 @@ namespace App\Models\Modules\Perbaikan\Models;
 
 // Imports necesery Modules or Classes
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,7 +30,6 @@ class TiketPerbaikan extends Model
     protected $table = 'tiket_perbaikan';
 
     protected $appends = [
-        'kode_tiket',
         'status_outcome',
         'waktu_mulai',
         'waktu_selesai',
@@ -103,20 +103,17 @@ class TiketPerbaikan extends Model
     | Ticket Identity (Kodes Tiket) Generation
     |--------------------------------------------------------------------------
     */
-    public function getKodeTiketAttribute(): string
+    public static function generateKodeTiket(int $id, CarbonInterface $createdAt): string
     {
         $firstIdToday = self::withTrashed()
-            ->whereDate(
-                'created_at',
-                $this->created_at->toDateString()
-            )
+            ->whereDate('created_at', $createdAt->toDateString())
             ->min('id');
 
-        $nomorUrut = ($this->id - $firstIdToday) + 1;
+        $nomorUrut = ($id - (int) $firstIdToday) + 1;
 
         return sprintf(
             'TK-%s-%04d',
-            $this->created_at->format('dmY'),
+            $createdAt->format('dmY'),
             $nomorUrut
         );
     }
@@ -129,6 +126,13 @@ class TiketPerbaikan extends Model
     protected static function booted(): void
     {
         static::created(function (self $tiket): void {
+            $kodeTiket = self::generateKodeTiket((int) $tiket->id, $tiket->created_at);
+
+            self::query()
+                ->whereKey($tiket->id)
+                ->update(['kode_tiket' => $kodeTiket]);
+
+            $tiket->setAttribute('kode_tiket', $kodeTiket);
 
             $tiket->tambahLog(
                 kategori: 'Status',

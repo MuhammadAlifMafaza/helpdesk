@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\LoadTestSeederGuard;
 use App\Models\Modules\Master\Barang\Models\MasterKategoriBarang;
 use App\Models\Modules\Master\Ruangan\Models\MasterRuangan;
+use App\Models\Modules\Pengajuan\Models\PengajuanBarang;
 use App\Models\Modules\Perbaikan\Models\TiketPerbaikan;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -294,8 +295,12 @@ class FullWorkflowLoadTestSeeder extends Seeder
                 'updated_at' => $latestAt,
             ]);
 
+            $code = TiketPerbaikan::generateKodeTiket((int) $ticketId, $openedAt);
+            DB::table('tiket_perbaikan')
+                ->where('id', $ticketId)
+                ->update(['kode_tiket' => $code]);
+
             $ticket = TiketPerbaikan::query()->findOrFail($ticketId);
-            $code = $ticket->kode_tiket;
             $this->insertLog('log_data_tiket_perbaikan', 'tiket_id', (int) $ticketId, (int) $applicant->id, 'Status', null, 'Open', 'Tiket dibuat oleh pemohon untuk '.$room->nama_ruangan.'.', $openedAt);
             $this->insertLog('log_data_tiket_perbaikan', 'tiket_id', (int) $ticketId, (int) $applicant->id, 'Chat', null, null, 'Mohon dibantu pemeriksaan perangkat di '.$room->nama_ruangan.'. Gejala dan waktu gangguan sudah saya jelaskan pada tiket.', $openedAt->copy()->addMinutes(8));
 
@@ -393,6 +398,11 @@ class FullWorkflowLoadTestSeeder extends Seeder
                     'created_at' => $openedAt,
                     'updated_at' => $latestAt,
                 ]);
+
+                $code = PengajuanBarang::generateKodePengajuan((int) $requestId, $openedAt);
+                DB::table('pengajuan_barang')
+                    ->where('id', $requestId)
+                    ->update(['kode_pengajuan' => $code]);
 
                 $this->insertLog('log_data_pengajuan_barang', 'pengajuan_id', (int) $requestId, (int) $applicant->id, 'Status', null, 'Open', 'Pengajuan dibuat dengan tautan contoh barang dan spesifikasi kebutuhan.', $openedAt);
                 $this->insertLog('log_data_pengajuan_barang', 'pengajuan_id', (int) $requestId, (int) $applicant->id, 'Chat', null, null, 'Saya sudah melampirkan contoh barang dan spesifikasi. Mohon informasi jika diperlukan alternatif produk.', $openedAt->copy()->addMinutes(12));

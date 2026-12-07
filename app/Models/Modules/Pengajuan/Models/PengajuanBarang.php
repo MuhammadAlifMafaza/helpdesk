@@ -6,6 +6,7 @@ use App\Events\HelpdeskActivityCreated;
 use App\Models\Modules\Master\Barang\Models\MasterKategoriBarang;
 use App\Models\User;
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,7 +31,6 @@ class PengajuanBarang extends Model
     protected $table = 'pengajuan_barang';
 
     protected $appends = [
-        'kode_pengajuan',
         'status_outcome',
         'waktu_mulai',
         'waktu_selesai',
@@ -112,20 +112,17 @@ class PengajuanBarang extends Model
     |--------------------------------------------------------------------------
     */
 
-    public function getKodePengajuanAttribute(): string
+    public static function generateKodePengajuan(int $id, CarbonInterface $createdAt): string
     {
         $firstIdToday = self::withTrashed()
-            ->whereDate(
-                'created_at',
-                $this->created_at->toDateString()
-            )
+            ->whereDate('created_at', $createdAt->toDateString())
             ->min('id');
 
-        $nomorUrut = ($this->id - $firstIdToday) + 1;
+        $nomorUrut = ($id - (int) $firstIdToday) + 1;
 
         return sprintf(
             'PJB-%s-%04d',
-            $this->created_at->format('dmY'),
+            $createdAt->format('dmY'),
             $nomorUrut
         );
     }
@@ -172,6 +169,13 @@ class PengajuanBarang extends Model
          * CREATED
          */
         static::created(function (self $pengajuan): void {
+            $kodePengajuan = self::generateKodePengajuan((int) $pengajuan->id, $pengajuan->created_at);
+
+            self::query()
+                ->whereKey($pengajuan->id)
+                ->update(['kode_pengajuan' => $kodePengajuan]);
+
+            $pengajuan->setAttribute('kode_pengajuan', $kodePengajuan);
 
             $pengajuan->tambahLog(
                 kategori: 'Status',

@@ -100,6 +100,12 @@ class HistoricalLoadTestServicesSeeder extends Seeder
             $record->updated_at = $updatedAt;
             $record->save();
 
+            $kodeTiket = TiketPerbaikan::generateKodeTiket((int) $record->getKey(), $record->created_at);
+            DB::table('tiket_perbaikan')
+                ->where('id', $record->getKey())
+                ->update(['kode_tiket' => $kodeTiket]);
+            $record->setAttribute('kode_tiket', $kodeTiket);
+
             return $record;
         });
 
@@ -152,6 +158,12 @@ class HistoricalLoadTestServicesSeeder extends Seeder
             $record->created_at = now()->subDays($scenario['days_ago'])->setTime(10, 0);
             $record->updated_at = $updatedAt;
             $record->save();
+
+            $kodePengajuan = PengajuanBarang::generateKodePengajuan((int) $record->getKey(), $record->created_at);
+            DB::table('pengajuan_barang')
+                ->where('id', $record->getKey())
+                ->update(['kode_pengajuan' => $kodePengajuan]);
+            $record->setAttribute('kode_pengajuan', $kodePengajuan);
 
             return $record;
         });

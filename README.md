@@ -200,7 +200,11 @@ Sistem ini ditujukan untuk mendukung operasional internal Institut Widya Pratama
 
 Project menggunakan PHPUnit dengan suite `Unit` dan `Feature` yang dikonfigurasi di `phpunit.xml`. Saat ini test otomatis yang tersedia berada di `tests/Feature`; direktori `tests/Unit` belum berisi file test.
 
-Feature test mencakup autentikasi dan reset password, input serta resource pengajuan barang, dashboard dan aksi form, notifikasi realtime, laporan/cetak dokumen, kegiatan teknisi, role, dan seeder.
+Feature test mencakup autentikasi dan reset password, input serta resource pengajuan barang, dashboard dan metrik, notifikasi realtime, laporan/cetak dokumen, kegiatan teknisi beserta relasi petugas jamak, role, serta seeder workflow.
+
+Eksekusi ulang terbaru pada 5 Desember 2026 menghasilkan **113 test lulus dan 464 assertion dalam 48,10 detik**.
+
+Laporan terperinci memetakan test class ke modul, model/relasi, perilaku yang diuji, hasil eksekusi terbaru, benchmark k6, batas cakupan, dan tindak lanjut: [Laporan Pengujian Sistem](docs/laporan-pengujian-sistem.md).
 
 Jalankan seluruh test suite:
 
@@ -226,7 +230,7 @@ Dokumen tersebut menjadi referensi konteks bisnis, alur proses, kebutuhan sistem
 
 ## Hasil Uji Beban
 
-Pengujian dilakukan secara lokal melalui Laragon Apache menggunakan database uji terisolasi. Skenario mencakup alur pemohon dan admin, termasuk melihat daftar layanan, membuat pengajuan/tiket, mengirim pesan, dan memperbarui status. Beban dinaikkan bertahap hingga 50 virtual users (VU), lalu dijalankan sekitar 4 menit 20 detik.
+Hasil benchmark yang tercatat dilakukan secara lokal melalui Laragon Apache menggunakan database uji terisolasi. Skenario mencakup alur pemohon dan admin, termasuk melihat daftar layanan, membuat pengajuan/tiket dengan contoh barang berupa tautan, mengirim pesan, membuka laporan, dan memperbarui status. Beban puncak yang tercatat adalah 50 virtual users (VU), dengan durasi sekitar 4 menit 20 detik.
 
 | Metrik                         |                    Hasil |
 | ------------------------------ | -----------------------: |
@@ -246,7 +250,7 @@ Dua perjalanan daftar pengajuan memiliki p95 di atas sasaran 2 detik:
 
 Sasaran p95 keseluruhan di bawah 2 detik tercapai, tetapi waktu respons kedua daftar pengajuan tersebut masih perlu diperhatikan. Pada sampel 50 VU, sekitar 50 worker PHP-FCGI menggunakan working set agregat kurang lebih 3,82 GiB. Angka penggunaan memori ini bergantung pada lingkungan pengujian.
 
-Pengujian belum mengukur titik overload karena beban maksimum yang dicoba adalah 50 VU. Karena itu, kapasitas di atas 50 VU belum dapat dipastikan; kisaran 50–60 VU hanya dapat dipakai sebagai sasaran uji lanjutan, bukan kapasitas terjamin atau hasil pengukuran. Hasil ini merupakan benchmark lokal dan tidak menjamin performa pada lingkungan produksi.
+Pengujian belum mengukur titik overload karena beban maksimum yang tercatat adalah 50 VU. Kapasitas di atas 50 VU belum dapat dipastikan; rentang 50–60 VU dapat dipakai sebagai sasaran uji lanjutan, bukan kapasitas terjamin atau hasil pengukuran. Hasil ini merupakan benchmark lokal dan tidak menjamin performa pada lingkungan produksi. Detail batas cakupan dan hasil uji tersedia pada [laporan pengujian](docs/laporan-pengujian-sistem.md).
 
 ## Lisensi
 

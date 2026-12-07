@@ -19,7 +19,6 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 
 class PengajuanBarangsTable
@@ -38,14 +37,8 @@ class PengajuanBarangsTable
 
                 TextColumn::make('kode_pengajuan')
                     ->label('Kode Pengajuan')
-                    ->searchable(
-                        query: function (Builder $query, string $search): Builder {
-                            return $query->whereRaw(
-                                "CONCAT('PJB-', DATE_FORMAT(pengajuan_barang.created_at, '%d%m%Y'), '-', LPAD(pengajuan_barang.id - (SELECT MIN(pb2.id) FROM pengajuan_barang AS pb2 WHERE DATE(pb2.created_at) = DATE(pengajuan_barang.created_at)) + 1, 4, '0')) LIKE ?",
-                                ['%'.addcslashes($search, '\\%_').'%']
-                            );
-                        }
-                    )
+                    ->searchable()
+                    ->sortable()
                     ->copyable()
                     ->copyMessage('Kode pengajuan disalin')
                     ->copyMessageDuration(1500)

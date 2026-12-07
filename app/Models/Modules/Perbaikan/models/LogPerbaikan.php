@@ -86,7 +86,8 @@ class LogPerbaikan extends Model
                 // Search in related tiket's keluhan, deskripsi, and status
                 ->orWhereHas('tiket', function ($q) use ($search) {
                     $q
-                        ->where('keluhan', 'like', "%{$search}%")
+                        ->where('kode_tiket', 'like', "%{$search}%")
+                        ->orWhere('keluhan', 'like', "%{$search}%")
                         ->orWhere('deskripsi', 'like', "%{$search}%")
                         ->orWhere('status', 'like', "%{$search}%")
                         ->orWhere('kepemilikan', 'like', "%{$search}%");

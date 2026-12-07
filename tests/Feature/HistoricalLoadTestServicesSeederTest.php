@@ -69,6 +69,7 @@ class HistoricalLoadTestServicesSeederTest extends TestCase
 
         Schema::create('tiket_perbaikan', function (Blueprint $table): void {
             $table->increments('id');
+            $table->string('kode_tiket', 32)->nullable()->unique();
             $table->unsignedInteger('user_id');
             $table->unsignedInteger('ruangan_id');
             $table->string('keluhan');
@@ -84,6 +85,7 @@ class HistoricalLoadTestServicesSeederTest extends TestCase
 
         Schema::create('pengajuan_barang', function (Blueprint $table): void {
             $table->increments('id');
+            $table->string('kode_pengajuan', 32)->nullable()->unique();
             $table->unsignedInteger('user_id');
             $table->unsignedBigInteger('kategori_barang_id')->nullable();
             $table->string('nama_barang');

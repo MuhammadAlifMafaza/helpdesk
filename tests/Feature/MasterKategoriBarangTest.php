@@ -30,6 +30,7 @@ class MasterKategoriBarangTest extends TestCase
 
         Schema::create('pengajuan_barang', function (Blueprint $table): void {
             $table->id();
+            $table->string('kode_pengajuan', 32)->nullable()->unique();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('kategori_barang_id')->nullable();
             $table->string('nama_barang');

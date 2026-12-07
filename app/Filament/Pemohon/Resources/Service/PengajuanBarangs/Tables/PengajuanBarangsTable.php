@@ -41,6 +41,8 @@ class PengajuanBarangsTable
 
                 TextColumn::make('kode_pengajuan')
                     ->label('Kode Pengajuan')
+                    ->searchable()
+                    ->sortable()
                     ->copyable()
                     ->copyMessage('Kode pengajuan disalin')
                     ->copyMessageDuration(1500)

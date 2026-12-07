@@ -179,6 +179,20 @@ class KegiatanTeknisiTest extends TestCase
         );
     }
 
+    public function test_kode_tiket_disimpan_dan_tidak_berubah_setelah_tiket_diperbarui(): void
+    {
+        $tiket = $this->buatTiketDenganHasil('Completed');
+        $kode = $tiket->kode_tiket;
+
+        $tiket->update(['keluhan' => 'Keluhan perangkat diperbarui setelah pemeriksaan']);
+
+        $this->assertSame($kode, $tiket->refresh()->kode_tiket);
+        $this->assertDatabaseHas('tiket_perbaikan', [
+            'id' => $tiket->id,
+            'kode_tiket' => $kode,
+        ]);
+    }
+
     public function test_petugas_bisa_diperbarui_pada_edit(): void
     {
         $kegiatan = $this->buatKegiatan($this->teknisiSatu);
