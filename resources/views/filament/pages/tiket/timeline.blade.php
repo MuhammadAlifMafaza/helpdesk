@@ -1,7 +1,9 @@
 {{-- Timeline bersama untuk aktivitas transaksi modul utama. --}}
 @php
-    $record = $getRecord();
-    $logs = $record->timeline()->with('user')->orderByDesc('created_at')->orderByDesc('id')->get();
+    $record = $record ?? null;
+    $logs = $record
+        ? $record->timeline()->with('user')->orderByDesc('created_at')->orderByDesc('id')->get()
+        : collect();
 
     // Daftar event_type yang diperlakukan sebagai "status event"
     // (menampilkan pil status + kotak perubahan nilai + deskripsi tunggal).
@@ -627,7 +629,7 @@
         </div>
     @else
         <div class="ticket-timeline-empty">
-            Belum ada aktivitas.
+            {{ $record ? 'Belum ada aktivitas.' : 'Pilih tiket untuk melihat aktivitas.' }}
         </div>
     @endif
 

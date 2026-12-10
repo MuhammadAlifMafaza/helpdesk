@@ -19,6 +19,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 
 class PengajuanBarangsTable
@@ -134,7 +135,7 @@ class PengajuanBarangsTable
                     ->timezone('Asia/Jakarta')
                     ->description(
                         fn (PengajuanBarang $record): ?string => $record->created_at?->
-                                timezone('Asia/Jakarta')->format('H:i:s')
+                            timezone('Asia/Jakarta')->format('H:i:s')
                     )
                     ->sortable(),
 
@@ -144,7 +145,7 @@ class PengajuanBarangsTable
                     ->timezone('Asia/Jakarta')
                     ->description(
                         fn (PengajuanBarang $record): ?string => $record->waktu_mulai?->
-                                timezone('Asia/Jakarta')->format('H:i:s')
+                            timezone('Asia/Jakarta')->format('H:i:s')
                     )
                     ->toggleable()
                     ->placeholder('-'),
@@ -155,7 +156,7 @@ class PengajuanBarangsTable
                     ->timezone('Asia/Jakarta')
                     ->description(
                         fn (PengajuanBarang $record): ?string => $record->waktu_selesai?->
-                                timezone('Asia/Jakarta')->format('H:i:s')
+                            timezone('Asia/Jakarta')->format('H:i:s')
                     )
                     ->toggleable()
                     ->placeholder('-'),
@@ -460,6 +461,7 @@ class PengajuanBarangsTable
                     }),
 
             ])
+            ->actionsColumnLabel('Action Button')
 
             /*
             |--------------------------------------------------------------------------

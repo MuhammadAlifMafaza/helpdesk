@@ -6,7 +6,7 @@ use App\Filament\Resources\TicketServices\Pages\CreateTicketService;
 use App\Filament\Resources\TicketServices\Pages\EditTicketService;
 use App\Filament\Resources\TicketServices\Pages\ListTicketServices;
 use App\Filament\Resources\TicketServices\Pages\ViewTicketService;
-use App\Models\Modules\Perbaikan\models\TiketPerbaikan as TicketService;
+use App\Models\Modules\Perbaikan\Models\TiketPerbaikan as TicketService;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;

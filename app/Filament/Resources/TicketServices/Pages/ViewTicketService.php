@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\TicketServices\Pages;
 
 use App\Filament\Resources\TicketServices\TicketServiceResource;
-use App\Models\Modules\Perbaikan\models\TiketPerbaikan as TicketService;
+use App\Models\Modules\Perbaikan\Models\TiketPerbaikan as TicketService;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;

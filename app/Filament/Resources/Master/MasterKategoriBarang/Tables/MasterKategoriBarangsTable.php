@@ -185,6 +185,7 @@ class MasterKategoriBarangsTable
                     ->icon('heroicon-o-arrow-path')
                     ->color('success'),
             ])
+            ->actionsColumnLabel('Action Button')
 
             ->bulkActions([
                 BulkActionGroup::make([

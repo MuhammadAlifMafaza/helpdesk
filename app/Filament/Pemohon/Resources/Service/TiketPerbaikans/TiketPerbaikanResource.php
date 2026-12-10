@@ -9,7 +9,7 @@ use App\Filament\Pemohon\Resources\Service\TiketPerbaikans\Pages\ViewTiketPerbai
 use App\Filament\Pemohon\Resources\Service\TiketPerbaikans\Schemas\TiketPerbaikanForm;
 use App\Filament\Pemohon\Resources\Service\TiketPerbaikans\Schemas\TiketPerbaikanInfolist;
 use App\Filament\Pemohon\Resources\Service\TiketPerbaikans\Tables\TiketPerbaikansTable;
-use App\Models\Modules\Perbaikan\models\TiketPerbaikan;
+use App\Models\Modules\Perbaikan\Models\TiketPerbaikan;
 use BackedEnum;
 /* FILAMENT IMPORT */
 

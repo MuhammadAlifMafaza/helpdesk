@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\Tiket\Chat as TicketChat;
+use App\Filament\Pages\Tiket\Timeline as TicketTimeline;
 use App\Filament\Resources\KegiatanTeknisi\KegiatanTeknisiResource;
 use App\Filament\Resources\KegiatanTeknisi\Pages\CreateKegiatanTeknisi;
 use App\Filament\Resources\KegiatanTeknisi\Pages\EditKegiatanTeknisi;
 use App\Filament\Resources\KegiatanTeknisi\Pages\ListKegiatanTeknisi;
 use App\Filament\Resources\KegiatanTeknisi\Pages\ViewKegiatanTeknisi;
 use App\Filament\Resources\TicketServices\Pages\ListTicketServices;
+use App\Filament\Resources\TicketServices\Pages\ViewTicketService;
 use App\Models\Modules\Master\Ruangan\Models\MasterRuangan;
 use App\Models\Modules\Perbaikan\Models\TiketPerbaikan;
 use App\Models\Modules\Teknisi\Models\KegiatanTeknisi;
@@ -305,6 +308,31 @@ class KegiatanTeknisiTest extends TestCase
             ->assertTableFilterVisible('ruangan_id')
             ->assertTableFilterVisible('created_at')
             ->toggleAllTableColumns();
+    }
+
+    public function test_repair_ticket_detail_renders_timeline_and_chat_views(): void
+    {
+        $ticket = $this->buatTiketDenganHasil('Completed');
+
+        $this->actingAs($this->admin);
+
+        Livewire::test(ViewTicketService::class, ['record' => $ticket->getRouteKey()])
+            ->assertOk()
+            ->assertSee('Timeline Aktivitas')
+            ->assertSee('Diskusi');
+    }
+
+    public function test_standalone_ticket_activity_pages_render_without_a_record(): void
+    {
+        $this->actingAs($this->admin);
+
+        Livewire::test(TicketTimeline::class)
+            ->assertOk()
+            ->assertSee('Pilih tiket untuk melihat aktivitas.');
+
+        Livewire::test(TicketChat::class)
+            ->assertOk()
+            ->assertSee('Pilih tiket untuk membuka percakapan.');
     }
 
     public function test_outcome_query_matches_close_logs_and_rejects_unsupported_outcomes(): void

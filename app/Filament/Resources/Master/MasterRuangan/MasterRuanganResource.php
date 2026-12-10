@@ -108,6 +108,7 @@ class MasterRuanganResource extends Resource
                         0 => 'Diarsipkan',
                     ]),
             ])
+            ->actionsColumnLabel('Action Button')
             ->actions([
                 ViewAction::make()
                     ->label('')

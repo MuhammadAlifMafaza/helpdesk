@@ -1,11 +1,8 @@
 @php
-    $record = $getRecord();
-
+    $record = $record ?? null;
     $messages = $record
-        ->chatLogs()
-        ->with('user')
-        ->oldest('created_at')
-        ->get();
+        ? $record->chatLogs()->with('user')->oldest('created_at')->get()
+        : collect();
 
     $currentUser = auth()->id();
 @endphp
@@ -639,7 +636,7 @@
     COMPOSER
     ============================================================= --}}
 
-    @if($record->status !== 'Close')
+    @if($record && $record->status !== 'Close')
 
         <div class="ticket-chat-composer">
 
@@ -682,7 +679,7 @@
     @else
 
         <div class="ticket-chat-closed">
-            Tiket telah ditutup. Diskusi baru tidak dapat dikirim.
+            {{ $record ? 'Tiket telah ditutup. Diskusi baru tidak dapat dikirim.' : 'Pilih tiket untuk membuka percakapan.' }}
         </div>
 
     @endif
