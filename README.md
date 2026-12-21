@@ -1,118 +1,56 @@
 <p>
-    <img src="public/branding/logo-tag.svg" alt="Helpdesk System" width="960">
+    <img src="public/branding/logo-tag.svg" alt="Helpdesk System IWIMA" width="960">
 </p>
 
-# Helpdesk System
+# Helpdesk System IWIMA
 
-Platform layanan helpdesk untuk mengelola permintaan bantuan, tiket perbaikan, penugasan teknisi, monitoring aktivitas, dan pelaporan layanan dalam satu sistem terintegrasi.
+Sistem web internal untuk mengelola layanan perbaikan, pengajuan barang, aktivitas teknisi, monitoring proses, dan pelaporan pada Bidang Pelayanan dan Perawatan Infrastruktur Institut Widya Pratama (IWIMA), Kota Pekalongan.
 
-Sistem ini dirancang untuk mempercepat alur layanan dari pelaporan pengguna sampai penyelesaian oleh teknisi, sekaligus menyediakan histori aktivitas dan laporan yang dapat diekspor.
+## Cakupan Fitur
 
-# Konteks Proyek
+- **Pemohon:** membuat dan memantau tiket perbaikan serta pengajuan barang miliknya.
+- **Teknisi:** menangani tiket, mencatat kegiatan, dan memantau proses layanan.
+- **Admin:** mengelola layanan, tindak lanjut, data pengguna, master ruangan dan kategori, monitoring, serta laporan.
+- **Super Admin:** akses panel staf dan pengelolaan role/permission melalui Filament Shield, di samping fungsi administratif.
+- **Semua pengguna terautentikasi:** profil, kata sandi, preferensi akun, dan notifikasi aplikasi.
+- **Laporan staf:** laporan perbaikan, permintaan barang, dan kegiatan teknisi yang dapat difilter dan diekspor sesuai opsi pada halaman masing-masing.
 
-Helpdesk System merupakan implementasi Sistem Informasi Manajemen Pelayanan Internal untuk mendukung Bidang Pelayanan dan Perawatan Infrastruktur Institut Widya Pratama, Kota Pekalongan.
+Menu dan aksi yang tersedia dapat berbeda menurut role serta permission akun.
 
-Sistem dibuat untuk menggantikan pencatatan layanan yang sebelumnya tersebar pada dokumen terpisah. Fokus implementasinya adalah mengintegrasikan pelayanan Tiket Perbaikan, Pengajuan Barang, aktivitas teknisi, komunikasi melalui timeline, audit trail, serta pengukuran durasi layanan dalam satu platform web.
+## Alur Layanan
 
-## Ruang Lingkup
-
-- **Tiket Perbaikan:** pelaporan kerusakan, penanganan teknisi, pembaruan status, dan penyelesaian layanan.
-- **Pengajuan Barang:** pengajuan kebutuhan perangkat atau barang, proses evaluasi, komunikasi, dan keputusan akhir.
-- **Kegiatan Teknisi:** pencatatan aktivitas harian sebagai dokumentasi pekerjaan.
-- **Timeline dan audit trail:** riwayat perubahan status serta komunikasi antar pengguna.
-- **Monitoring dan laporan:** rekapitulasi layanan, durasi pengerjaan, indikator SLA, dan ekspor dokumen.
-
-Sistem ini berdiri sendiri dan pada tahap saat ini tidak mencakup integrasi API dengan sistem eksternal.
-
-## Gambaran Sistem
-
-<p>
-    <img src="public/images/helpdesk-flow.svg" alt="Alur layanan Helpdesk System" width="100%">
-</p>
-
-## Fitur Utama
-
-- Manajemen tiket perbaikan layanan.
-- Pengajuan barang dengan nama yang diketik langsung, kategori pada pengajuan, jumlah, spesifikasi, alasan, dan histori proses. Referensi barang dapat berupa unggahan gambar atau tautan produk.
-- Penugasan serta pencatatan kegiatan teknisi.
-- Monitoring log pengajuan dan log perbaikan.
-- Laporan kegiatan, perbaikan, dan permintaan barang.
-- Ekspor laporan ke Excel, PDF, dan Word.
-- Notifikasi database dan pembaruan realtime menggunakan Laravel Reverb.
-- Profil pengguna untuk mengubah data pribadi dan password.
-- Reset password melalui email.
-- Manajemen pengguna dan role berbasis permission.
-- Filter data berdasarkan status, tanggal, kategori, dan kebutuhan operasional.
-
-## Pembaruan Sistem Terbaru
-
-- Form pengajuan barang tidak lagi memilih barang dari master barang. Nama barang diisi langsung, sedangkan kategori tetap dipilih dari kategori yang tersedia. Perubahan struktur ini diterapkan melalui migrasi database.
-- Referensi contoh barang menjadi satu bagian form dengan pilihan unggah gambar atau memasukkan tautan. Unggahan menerima JPEG, PNG, dan WebP hingga 5 MB.
-- Tombol **Create & create another** disembunyikan pada form create. Form dan fungsi pembuatan data tetap tersedia.
-- Dashboard pemohon, teknisi, dan admin dirapikan sesuai kebutuhan tiap role. Grafik tren menampilkan pesan saat tidak ada layanan dalam periode terpilih.
-- Akses pemohon tanpa login belum menjadi fitur; pemohon tetap menggunakan panel dan autentikasi yang tersedia.
-
-## Role Pengguna
-
-| Role            | Panel        | Akses utama                                                                       |
-| --------------- | ------------ | --------------------------------------------------------------------------------- |
-| `pemohon`     | `/pemohon` | Membuat dan memantau tiket perbaikan serta pengajuan barang miliknya sendiri.     |
-| `teknisi`     | `/admin`   | Melihat dan menangani tiket, memperbarui proses, serta mencatat kegiatan teknisi. |
-| `admin`       | `/admin`   | Mengelola layanan, pengguna, ruangan, monitoring, dan laporan operasional.        |
-| `super_admin` | `/admin`   | Akses administratif penuh, termasuk pengelolaan role dan permission.              |
+![Diagram alur layanan Helpdesk IWIMA](public/images/helpdesk-flow.svg)
 
 ## Teknologi
 
-- PHP 8.3
-- Laravel 13
-- Filament 5
-- Livewire 4
-- MySQL
-- Laravel Reverb dan Laravel Echo untuk realtime event
-- Spatie Laravel Permission untuk role dan permission
-- Laravel Excel untuk ekspor spreadsheet
-- DomPDF dan PHPWord untuk dokumen laporan
-- Vite dan Tailwind CSS 4 untuk asset frontend
+Laravel 13, PHP 8.5 (kompatibel dengan batas proyek `^8.3`), Filament 5, Livewire 4, MySQL/MariaDB, Spatie Laravel Permission, Laravel Reverb/Echo, Laravel Excel, DomPDF, PHPWord, Vite, dan Tailwind CSS 4. Versi paket yang benar-benar terpasang mengikuti `composer.lock` dan `package-lock.json`.
 
 ## Persyaratan
 
-- PHP 8.3 atau lebih baru
-- Composer
-- Node.js dan npm
-- MySQL/MariaDB
-- Ekstensi PHP yang dibutuhkan Laravel dan koneksi database
+- PHP 8.3 atau lebih baru dan ekstensi yang diperlukan Laravel serta dependensi proyek.
+- Composer.
+- Node.js dan npm.
+- MySQL atau MariaDB (atau koneksi database Laravel lain yang dikonfigurasi).
 
 ## Instalasi Lokal
-
-Clone repository lalu masuk ke folder proyek:
 
 ```bash
 git clone https://github.com/MuhammadAlifMafaza/helpdesk.git
 cd helpdesk
-```
-
-Install dependency dan siapkan environment:
-
-```bash
 composer install
 cp .env.example .env
 php artisan key:generate
 ```
 
-Atur koneksi database pada `.env`, kemudian jalankan migrasi:
+Isi konfigurasi database pada `.env`, lalu siapkan skema dan aset:
 
 ```bash
 php artisan migrate
-```
-
-Install dan build asset frontend:
-
-```bash
 npm install
 npm run build
 ```
 
-## Konfigurasi Environment
+Pastikan akun dan role awal disiapkan sesuai prosedur administrator proyek. Repository tidak mendokumentasikan kredensial akun contoh.
 
 Contoh konfigurasi database:
 
@@ -125,133 +63,51 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Untuk pengembangan tanpa email sungguhan, gunakan mailer log:
-
-```dotenv
-MAIL_MAILER=log
-```
-
-Link reset password dapat dibaca pada `storage/logs/laravel.log`. Untuk mengirim email sungguhan, ganti `MAIL_MAILER` dengan konfigurasi SMTP yang valid.
-
 ## Menjalankan Aplikasi
 
-Mode development utama:
+Untuk lingkungan pengembangan, Composer menyediakan proses server Laravel, queue listener, Reverb, dan Vite:
 
 ```bash
 composer run dev
 ```
 
-Perintah tersebut menjalankan server Laravel, queue listener, Laravel Reverb, dan Vite secara bersamaan.
+Panel tersedia pada `/admin` untuk admin, teknisi, dan super admin; `/pemohon` untuk pemohon. URL dasar ditentukan oleh `APP_URL` dan konfigurasi server.
 
-Alternatif menjalankan server web dan Vite secara terpisah:
+## Notifikasi dan Layanan Pendukung
 
-```bash
-php artisan serve
-npm run dev
-```
+Notifikasi tersimpan di database dan panel memeriksa notifikasi secara berkala. Pembaruan realtime menggunakan Laravel Reverb/Echo apabila layanan broadcasting dan queue telah dikonfigurasi serta berjalan. Pengguna dapat mengatur preferensi notifikasi dari **Pengaturan akun**.
 
-Pada mode terpisah, jalankan `php artisan queue:listen --tries=1` untuk memproses queue dan `php artisan reverb:start` jika membutuhkan pembaruan realtime.
+## Keamanan dan Akses
 
-Panel aplikasi tersedia pada:
-
-- Admin: `http://localhost:8000/admin`
-- Pemohon: `http://localhost:8000/pemohon`
-
-Sesuaikan URL dengan nilai `APP_URL` dan konfigurasi web server lokal yang digunakan.
-
-## Struktur Folder Utama
-
-```text
-app/
-|-- Broadcasting/       # Channel realtime
-|-- Events/             # Event aktivitas helpdesk
-|-- Exports/            # Export laporan
-|-- Filament/           # Panel, resource, page, widget, dan exporter
-|-- Http/               # Controller dan middleware
-|-- Models/             # Model user dan domain helpdesk
-|-- Notifications/      # Notifikasi aplikasi
-`-- Services/           # Layanan notifikasi dan generator laporan
-
-database/
-|-- factories/          # Factory untuk pengujian dan data awal
-|-- migrations/         # Struktur database
-`-- seeders/            # Data awal aplikasi
-
-resources/
-|-- css/                # Style frontend
-|-- js/                 # Echo dan integrasi JavaScript
-`-- views/              # Blade views
-```
-
-## Keamanan
-
-- Akses panel dibatasi berdasarkan role pengguna.
-- Data pemohon dibatasi pada tiket dan pengajuan miliknya sendiri.
-- Password disimpan menggunakan hashing Laravel.
-- Reset password menggunakan token dengan masa berlaku terbatas.
-- Permission resource dikelola dengan Filament Shield dan Spatie Permission.
-- Jangan memasukkan kredensial SMTP, `APP_KEY`, atau secret Reverb ke repository.
-
-## Penggunaan Institusional
-
-Sistem ini ditujukan untuk mendukung operasional internal Institut Widya Pratama, khususnya Bidang Pelayanan dan Perawatan Infrastruktur. Ketentuan penggunaan produksi, pemeliharaan, akses source code, serta kebijakan internal institusi mengikuti keputusan resmi pihak yang berwenang.
+Akses panel dibatasi oleh role. Pemohon bekerja pada data layanan miliknya; tindakan staf dibatasi oleh role dan permission yang berlaku. Jangan menyimpan `APP_KEY`, kredensial email, atau secret Reverb di repository. Konfigurasikan pengiriman email sebelum mengandalkan reset kata sandi melalui email.
 
 ## Pengujian
 
-Project menggunakan PHPUnit dengan suite `Unit` dan `Feature` yang dikonfigurasi di `phpunit.xml`. Saat ini test otomatis yang tersedia berada di `tests/Feature`; direktori `tests/Unit` belum berisi file test.
-
-Feature test mencakup autentikasi dan reset password, input serta resource pengajuan barang, dashboard dan metrik, notifikasi realtime, laporan/cetak dokumen, kegiatan teknisi beserta relasi petugas jamak, role, serta seeder workflow.
-
-Eksekusi ulang terbaru pada 5 Desember 2026 menghasilkan **113 test lulus dan 464 assertion dalam 48,10 detik**.
-
-Laporan terperinci memetakan test class ke modul, model/relasi, perilaku yang diuji, hasil eksekusi terbaru, benchmark k6, batas cakupan, dan tindak lanjut: [Laporan Pengujian Sistem](docs/laporan-pengujian-sistem.md).
-
-Jalankan seluruh test suite:
+Project menggunakan PHPUnit. Konfigurasi test memakai SQLite in-memory dan tidak menggunakan database operasional. Jalankan seluruh suite dari salinan project lokal:
 
 ```bash
 php artisan test --compact
 ```
 
-Jalankan feature test saja:
+### Hasil pengujian lokal
 
-```bash
-vendor/bin/phpunit --testsuite Feature
-```
+Berikut adalah hasil terakhir yang tercatat dalam dokumentasi proyek, dari pengujian lokal pada **5 Desember 2026**. Test otomatis dijalankan pada lingkungan pengembangan lokal; benchmark HTTP menggunakan Laragon Apache dan database uji terisolasi. Hasil ini tidak dijalankan ulang terhadap checkout saat ini.
 
-## Status Dokumentasi
+| Metrik                         |                  Hasil lokal yang tercatat |
+| ------------------------------ | -----------------------------------------: |
+| PHPUnit                        | 113 test lulus; 464 assertion; 48,10 detik |
+| Durasi benchmark HTTP          |                   Sekitar 4 menit 20 detik |
+| Jumlah Request HTTP            |                                     11.136 |
+| Kegagalan HTTP                 |                                         0% |
+| Pemeriksaan respons            |                   17.748 / 17.748 berhasil |
+| Durasi request p95 keseluruhan |                                 1,59 detik |
+| Durasi request maksimum        |                                 8,33 detik |
+| Beban HTTP puncak              |                      50 virtual users (VU) |
+| p95 daftar pengajuan pemohon   |                                 2,01 detik |
+| p95 daftar pengajuan admin     |                                 2,14 detik |
 
-Dokumentasi sistem didukung oleh:
-
-- Laporan Magang di Unit Teknisi dan Perawatan Infrastruktur Institut Widya Pratama.
-- Proposal Tugas Akhir berjudul _Implementasi Sistem Informasi Manajemen Pelayanan Internal (Helpdesk) pada Bidang Pelayanan dan Perawatan Infrastruktur di Institut Widya Pratama_.
-- Manual Book System.
-
-Dokumen tersebut menjadi referensi konteks bisnis, alur proses, kebutuhan sistem, desain database, dan rancangan implementasi. Detail regulasi penggunaan produksi tetap mengikuti keputusan resmi institusi.
-
-## Hasil Uji Beban
-
-Hasil benchmark yang tercatat dilakukan secara lokal melalui Laragon Apache menggunakan database uji terisolasi. Skenario mencakup alur pemohon dan admin, termasuk melihat daftar layanan, membuat pengajuan/tiket dengan contoh barang berupa tautan, mengirim pesan, membuka laporan, dan memperbarui status. Beban puncak yang tercatat adalah 50 virtual users (VU), dengan durasi sekitar 4 menit 20 detik.
-
-| Metrik                         |                    Hasil |
-| ------------------------------ | -----------------------: |
-| Request HTTP                   |                   11.136 |
-| Kegagalan HTTP                 |                       0% |
-| Pemeriksaan respons            | 17.748 / 17.748 berhasil |
-| Durasi request p95 keseluruhan |               1,59 detik |
-| Durasi request maksimum        |               8,33 detik |
-| Beban puncak yang diuji        |                    50 VU |
-
-Dua perjalanan daftar pengajuan memiliki p95 di atas sasaran 2 detik:
-
-| Perjalanan               |        p95 |
-| ------------------------ | ---------: |
-| Daftar pengajuan pemohon | 2,01 detik |
-| Daftar pengajuan admin   | 2,14 detik |
-
-Sasaran p95 keseluruhan di bawah 2 detik tercapai, tetapi waktu respons kedua daftar pengajuan tersebut masih perlu diperhatikan. Pada sampel 50 VU, sekitar 50 worker PHP-FCGI menggunakan working set agregat kurang lebih 3,82 GiB. Angka penggunaan memori ini bergantung pada lingkungan pengujian.
-
-Pengujian belum mengukur titik overload karena beban maksimum yang tercatat adalah 50 VU. Kapasitas di atas 50 VU belum dapat dipastikan; rentang 50–60 VU dapat dipakai sebagai sasaran uji lanjutan, bukan kapasitas terjamin atau hasil pengukuran. Hasil ini merupakan benchmark lokal dan tidak menjamin performa pada lingkungan produksi. Detail batas cakupan dan hasil uji tersedia pada [laporan pengujian](docs/laporan-pengujian-sistem.md).
+Sasaran p95 keseluruhan di bawah 2 detik tercapai pada benchmark tersebut, tetapi p95 kedua perjalanan daftar pengajuan berada di atas sasaran itu. Pengujian berhenti pada 50 VU, sehingga titik jenuh dan kapasitas di atas beban tersebut belum diketahui. Angka ini hanya menggambarkan skenario dan mesin lokal saat pengujian; bukan pengukuran kapasitas server produksi dan tidak dapat dipakai untuk memperkirakan performa deployment tanpa pengujian terpisah di lingkungan yang disetujui.
 
 ## Lisensi
 
-Proyek ini menggunakan **MIT License**. Teks lisensi lengkap tersedia pada [LICENSE](LICENSE). Penggunaan di lingkungan institusi tetap harus mengikuti kebijakan resmi Institut Widya Pratama.
+Proyek mencantumkan MIT License; lihat [LICENSE](LICENSE). Penggunaan institusional tetap mengikuti kebijakan resmi IWIMA.
