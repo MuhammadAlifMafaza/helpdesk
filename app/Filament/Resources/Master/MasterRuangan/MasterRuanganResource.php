@@ -11,17 +11,11 @@ use App\Filament\Resources\Master\MasterRuangan\Tables\MasterRuanganTable;
 use App\Models\Modules\Master\Ruangan\Models\MasterRuangan;
 // import untuk enum data and form
 use BackedEnum;
-use Filament\Actions\DeleteAction;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
@@ -74,53 +68,7 @@ class MasterRuanganResource extends Resource
 
     public static function table(Table $table): Table
     {
-        // return MasterRuanganTable::configure($table);
-        return $table
-            ->defaultSort('nama_ruangan', 'asc')
-            ->columns([
-                TextColumn::make('index')
-                    ->label('#')
-                    ->rowIndex()
-                    ->sortable(),
-
-                TextColumn::make('nama_ruangan')
-                    ->searchable(),
-
-                TextColumn::make('nama_gedung')
-                    ->searchable()
-                    ->toggleable(),
-
-                TextColumn::make('is_active')
-                    ->label('Status')
-                    ->badge()
-                    ->formatStateUsing(fn (bool $state): string => $state ? 'Aktif' : 'Diarsipkan')
-                    ->color(fn (bool $state): string => $state ? 'success' : 'gray'),
-
-                TextColumn::make('created_at')
-                    ->dateTime('d M Y H:i')
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                SelectFilter::make('is_active')
-                    ->label('Status Ruangan')
-                    ->options([
-                        1 => 'Aktif',
-                        0 => 'Diarsipkan',
-                    ]),
-            ])
-            ->actionsColumnLabel('Action Button')
-            ->actions([
-                ViewAction::make()
-                    ->label('')
-                    ->tooltip('View'),
-                EditAction::make()
-                    ->label('')
-                    ->tooltip('Edit'),
-                DeleteAction::make()
-                    ->label('')
-                    ->tooltip('Delete'),
-            ]);
-
+        return MasterRuanganTable::configure($table);
     }
 
     public static function getRelations(): array

@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Modules\Pengajuan\Models\PengajuanBarang;
+use App\Models\Modules\Perbaikan\Models\TiketPerbaikan;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -88,5 +91,15 @@ class User extends Authenticatable implements FilamentUser
     public function receivesBroadcastNotificationsOn(): string
     {
         return 'users.'.$this->id;
+    }
+
+    public function tiketPerbaikan(): HasMany
+    {
+        return $this->hasMany(TiketPerbaikan::class, 'user_id');
+    }
+
+    public function pengajuanBarang(): HasMany
+    {
+        return $this->hasMany(PengajuanBarang::class, 'user_id');
     }
 }

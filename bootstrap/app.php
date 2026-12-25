@@ -3,7 +3,9 @@
 use App\Http\Middleware\IsPemohon;
 use App\Http\Middleware\IsStaff;
 use App\Models\User;
+use App\Services\SystemAuditRecorder;
 use Filament\Notifications\Notification;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -25,6 +27,43 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(
         function (Exceptions $exceptions): void {
+            $exceptions->render(function (AuthorizationException $exception, Request $request) {
+                app(SystemAuditRecorder::class)->record(
+                    category: 'security',
+                    event: 'authorization_denied',
+                    summary: 'Akses ditolak oleh otorisasi aplikasi.',
+                    metadata: [
+                        'route' => $request->route()?->getName(),
+                        'method' => $request->method(),
+                    ],
+                );
+
+                return null;
+            });
+
+            /*
+             * Symfony HTTP 403 exceptions are not guaranteed to pass through
+             * Laravel's reported-exception callbacks, so record them while
+             * rendering the response instead.
+             */
+            $exceptions->render(function (HttpException $exception, Request $request) {
+                if ($exception->getStatusCode() !== 403) {
+                    return null;
+                }
+
+                app(SystemAuditRecorder::class)->record(
+                    category: 'security',
+                    event: 'authorization_denied',
+                    summary: 'Akses ditolak oleh otorisasi aplikasi.',
+                    metadata: [
+                        'route' => $request->route()?->getName(),
+                        'method' => $request->method(),
+                    ],
+                );
+
+                return null;
+            });
+
             /*
             |----------------------------------------------------------------------
             | 403 → halaman utama sesuai peran
