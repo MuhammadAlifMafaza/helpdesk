@@ -108,7 +108,6 @@
                     <a href="/" class="font-medium text-iwima-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-iwima-blue">
                         Kembali ke halaman utama
                     </a>
-                    <p class="mt-3 text-sm text-slate-600">Admin dan teknisi menggunakan <a href="{{ route('filament.admin.auth.login') }}" class="font-medium text-iwima-blue underline underline-offset-4">panel staf</a>.</p>
                 </div>
             </div>
         </section>
